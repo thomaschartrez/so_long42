@@ -6,7 +6,7 @@
 /*   By: tchartre <tchartre@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/12/10 14:42:25 by tchartre          #+#    #+#             */
-/*   Updated: 2024/02/06 13:20:23 by tchartre         ###   ########.fr       */
+/*   Updated: 2024/04/03 10:16:22 by tchartre         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,7 +26,6 @@ typedef struct s_vars{
 	mlx_image_t		*hero;
 	mlx_image_t		*collect;
 	mlx_image_t		*nbtour;
-	mlx_image_t		*ennemi;
 	char			*t;
 	char			**maptest;
 	char			**map;
@@ -36,10 +35,12 @@ typedef struct s_vars{
 	int				c1;
 	int				c2;
 	int				nbcollect;
+	t_list			*s;
 }	t_vars;
 
-char	**new_map(char **argv);
+char	**new_map(char **argv, t_vars *m);
 void	key(void *param);
+void	add_list_image(t_vars *m, mlx_image_t *im);
 void	ft_add_floor(t_vars *m, int i, int j);
 void	ft_add_wall(t_vars *m, int i, int j);
 void	ft_add_collect(t_vars *m, int i, int j);
@@ -48,7 +49,6 @@ void	ft_add_hero_up(t_vars *m, int i, int j);
 void	ft_add_hero_left(t_vars *m, int i, int j);
 void	ft_add_hero_down(t_vars *m, int i, int j);
 void	ft_add_exit(t_vars *m, int i, int j);
-void	ft_add_ennemie(t_vars *m, int i, int j);
 void	ft_free_and_exit(t_vars *m);
 int		ft_verif_finish_map(t_vars *m, int y, int x);
 void	verif_map(t_vars *m);

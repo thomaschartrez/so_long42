@@ -6,7 +6,7 @@
 /*   By: tchartre <tchartre@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/01/27 09:58:44 by tchartre          #+#    #+#             */
-/*   Updated: 2024/01/27 10:49:43 by tchartre         ###   ########.fr       */
+/*   Updated: 2024/04/03 09:49:46 by tchartre         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,6 +22,7 @@ void	ft_add_hero_right(t_vars *m, int i, int j)
 	mlx_delete_texture(floor1);
 	if (mlx_image_to_window(m->mlx, m->hero, j - 45, i -50) == -1)
 		ft_free_and_exit(m);
+	add_list_image(m, m->hero);
 }
 
 void	ft_add_hero_left(t_vars *m, int i, int j)
@@ -34,6 +35,7 @@ void	ft_add_hero_left(t_vars *m, int i, int j)
 	mlx_delete_texture(floor1);
 	if (mlx_image_to_window(m->mlx, m->hero, j - 45, i -50) == -1)
 		ft_free_and_exit(m);
+	add_list_image(m, m->hero);
 }
 
 void	ft_add_hero_up(t_vars *m, int i, int j)
@@ -46,6 +48,7 @@ void	ft_add_hero_up(t_vars *m, int i, int j)
 	mlx_delete_texture(floor1);
 	if (mlx_image_to_window(m->mlx, m->hero, j - 45, i -50) == -1)
 		ft_free_and_exit(m);
+	add_list_image(m, m->hero);
 }
 
 void	ft_add_hero_down(t_vars *m, int i, int j)
@@ -58,4 +61,5 @@ void	ft_add_hero_down(t_vars *m, int i, int j)
 	mlx_delete_texture(floor1);
 	if (mlx_image_to_window(m->mlx, m->hero, j - 45, i -50) == -1)
 		ft_free_and_exit(m);
+	add_list_image(m, m->hero);
 }

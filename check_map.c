@@ -6,7 +6,7 @@
 /*   By: tchartre <tchartre@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/01/26 08:19:32 by tchartre          #+#    #+#             */
-/*   Updated: 2024/02/07 10:45:09 by tchartre         ###   ########.fr       */
+/*   Updated: 2024/04/03 09:37:40 by tchartre         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -100,7 +100,15 @@ static int	ft_check_vmap(char **map)
 		while (map[i][j] != '\0')
 		{
 			if (map[i][j] == 'E' || map[i][j] == 'C')
+			{
+				i = 0;
+				while (map[i] != NULL)
+				{
+					free(map[i]);
+					i++;
+				}
 				return (0);
+			}
 			j++;
 		}
 		i++;
@@ -129,6 +137,8 @@ void	verif_map(t_vars *m)
 			i++;
 		}
 		free(m->map[i]);
+		free(m->s);
+		free(m);
 		exit(0);
 	}
 	v_map(m->maptest);
@@ -137,6 +147,8 @@ void	verif_map(t_vars *m)
 		while (m->map[i] != NULL)
 			free(m->map[i++]);
 		free(m->map[i]);
+		free(m->s);
+		free(m);
 		ft_printf("sortie ou collectible non accessible");
 		exit(0);
 	}

@@ -6,7 +6,7 @@
 /*   By: tchartre <tchartre@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/01/27 10:43:41 by tchartre          #+#    #+#             */
-/*   Updated: 2024/03/26 10:39:13 by tchartre         ###   ########.fr       */
+/*   Updated: 2024/04/03 10:08:47 by tchartre         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -50,7 +50,7 @@ void	window_map(char **map, t_vars *m)
 
 void	ft_free_and_exit(t_vars *m)
 {
-	int	i;
+	int		i;
 
 	i = 0;
 	while (m->map[i] != NULL)
@@ -60,6 +60,8 @@ void	ft_free_and_exit(t_vars *m)
 	}
 	free(m->map);
 	mlx_close_window(m->mlx);
+	ft_lstclear(&m->s);
+	free(m);
 	exit(0);
 }
 
