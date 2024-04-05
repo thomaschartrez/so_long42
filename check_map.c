@@ -6,7 +6,7 @@
 /*   By: tchartre <tchartre@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/01/26 08:19:32 by tchartre          #+#    #+#             */
-/*   Updated: 2024/04/05 11:20:32 by tchartre         ###   ########.fr       */
+/*   Updated: 2024/04/05 12:35:33 by tchartre         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -79,7 +79,10 @@ static char	**ft_cpy_map(t_vars *m)
 		if (new_map[j] == NULL)
 		{
 			while (j >= 0)
-				free(new_map[j--]);
+			{
+				free(new_map[j]);
+				j--;
+			}
 			return (free(new_map), NULL);
 		}
 		j++;
@@ -99,7 +102,11 @@ static int	ft_check_vmap(char **map)
 		j = 0;
 		while (map[i][j] != '\0')
 		{
-			if (map[i][j] == 'E' || map[i][j++] == 'C')
+			if (map[i][j] == 'E')
+				if (map[i + 1][j] != 'P' && map[i - 1][j] != 'P'
+					&& map[i][j + 1] != 'P' && map[i][j - 1] != 'P' )
+					map[i][j] = 'C';
+			if (map[i][j] == 'C')
 			{
 				i = 0;
 				while (map[i] != NULL)
@@ -109,6 +116,7 @@ static int	ft_check_vmap(char **map)
 				}
 				return (0);
 			}
+			j++;
 		}
 		i++;
 	}

@@ -6,7 +6,7 @@
 /*   By: tchartre <tchartre@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/12/14 10:56:47 by tchartre          #+#    #+#             */
-/*   Updated: 2024/04/05 11:48:08 by tchartre         ###   ########.fr       */
+/*   Updated: 2024/04/05 12:47:22 by tchartre         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,9 +20,9 @@ static char	*init_map(int fd)
 	int		j;
 
 	map = get_next_line(fd);
-	j = ft_strlen(map);
 	if (map == NULL)
 		return (NULL);
+	j = ft_strlen(map);
 	while (1)
 	{
 		temp = get_next_line(fd);
@@ -45,8 +45,6 @@ static char	*new_map2(int fd, t_vars *m)
 {
 	char	*map;
 
-	if (fd == 0)
-		exit(0);
 	map = init_map(fd);
 	if (map == NULL)
 	{
@@ -88,9 +86,8 @@ static void	ft_check_fd_ber(char *argv, t_vars *m, int fd)
 	if (j == 1)
 	{
 		ft_printf("Error\nthe file extension is invalid\n");
-		free(m->s);
-		free(m);
 		close(fd);
+		free(m->s);
 		exit(0);
 	}
 }
