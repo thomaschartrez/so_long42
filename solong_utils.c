@@ -6,7 +6,7 @@
 /*   By: tchartre <tchartre@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/01/27 10:43:41 by tchartre          #+#    #+#             */
-/*   Updated: 2024/04/03 10:08:47 by tchartre         ###   ########.fr       */
+/*   Updated: 2024/04/05 10:29:49 by tchartre         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -59,10 +59,8 @@ void	ft_free_and_exit(t_vars *m)
 		i++;
 	}
 	free(m->map);
-	mlx_close_window(m->mlx);
 	ft_lstclear(&m->s);
 	free(m);
-	exit(0);
 }
 
 static int	ft_verif_finish_map_part2(t_vars *m)
@@ -98,7 +96,7 @@ int	ft_verif_finish_map(t_vars *m, int y, int x)
 	if (m->map[y][x] == 'E')
 	{
 		ft_printf("tu as atteint la sortie en %d mouvement\n", m->tour);
-		ft_free_and_exit(m);
+		mlx_close_window(m->mlx);
 	}
 	return (1);
 }

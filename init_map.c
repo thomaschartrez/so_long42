@@ -6,7 +6,7 @@
 /*   By: tchartre <tchartre@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/12/14 10:56:47 by tchartre          #+#    #+#             */
-/*   Updated: 2024/04/04 12:35:44 by tchartre         ###   ########.fr       */
+/*   Updated: 2024/04/05 10:47:49 by tchartre         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -75,6 +75,13 @@ char	**new_map(char **argv, t_vars *m)
 	char	**addmap;
 
 	fd = open(argv[1], O_RDONLY);
+	if (fd == -1)
+	{
+		ft_printf("Error\nopen carsh or path doesn 't exist\n");
+		free(m->s);
+		free(m);
+		exit(0);
+	}
 	map = new_map2(fd, m);
 	fd = checkmap(map);
 	if (fd == 0)

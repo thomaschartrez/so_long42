@@ -6,7 +6,7 @@
 /*   By: tchartre <tchartre@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/01/27 09:17:02 by tchartre          #+#    #+#             */
-/*   Updated: 2024/04/04 12:43:33 by tchartre         ###   ########.fr       */
+/*   Updated: 2024/04/05 11:12:04 by tchartre         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,12 +36,16 @@ t_vars	*init_t_vars(void)
 
 	m = malloc(sizeof(t_vars));
 	if (m == NULL)
-		exit(ft_printf("Error\n, malloc crash"));
+	{
+		ft_printf("Error\n, malloc crash");
+		exit(2);
+	}
 	m->s = malloc(sizeof(t_list));
 	if (m->s == NULL)
 	{
 		free(m);
-		exit(ft_printf("Error\n, malloc crash"));
+		ft_printf("Error\n, malloc crash");
+		exit(2);
 	}
 	m->s->image = NULL;
 	m->s->next = NULL;
@@ -51,6 +55,7 @@ t_vars	*init_t_vars(void)
 int	main(int argc, char **argv)
 {
 	t_vars	*m;
+	mlx_t	*mlx;
 	int		i;
 
 	i = 0;
@@ -71,6 +76,10 @@ int	main(int argc, char **argv)
 	m->t = ft_itoa(m->tour++);
 	m->nbtour = mlx_put_string(m->mlx, m->t, 180, 20);
 	free(m->t);
+	mlx = m->mlx;
 	mlx_loop_hook(m->mlx, key, m);
 	mlx_loop(m->mlx);
+	ft_free_and_exit(m);
+	mlx_terminate(mlx);
+	return (0);
 }

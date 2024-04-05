@@ -6,7 +6,7 @@
 /*   By: tchartre <tchartre@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/12/22 12:36:03 by tchartre          #+#    #+#             */
-/*   Updated: 2024/02/06 13:19:54 by tchartre         ###   ########.fr       */
+/*   Updated: 2024/04/05 10:14:24 by tchartre         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -106,7 +106,7 @@ void	key(void *param)
 	while (i < 60000000)
 		i++;
 	if (mlx_is_key_down(m->mlx, MLX_KEY_ESCAPE))
-		ft_free_and_exit(m);
+		mlx_close_window(m->mlx);
 	if (mlx_is_key_down(m->mlx, MLX_KEY_W)
 		|| mlx_is_key_down(m->mlx, MLX_KEY_UP))
 		mlx_up_movement(m);

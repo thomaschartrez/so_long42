@@ -6,7 +6,7 @@
 /*   By: tchartre <tchartre@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/01/26 08:19:32 by tchartre          #+#    #+#             */
-/*   Updated: 2024/04/04 12:38:44 by tchartre         ###   ########.fr       */
+/*   Updated: 2024/04/05 11:20:32 by tchartre         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,22 +14,22 @@
 
 static int	vmap2(char **map, int i, int j)
 {
-	if (map[i - 1][j] != '1' && map[i - 1][j] != 'P')
+	if (map[i - 1][j] != '1' && map[i - 1][j] != 'P' && map[i - 1][j] != 'E')
 	{
 		map[i - 1][j] = 'P';
 		return (1);
 	}
-	if (map[i + 1][j] != '1' && map[i + 1][j] != 'P')
+	if (map[i + 1][j] != '1' && map[i + 1][j] != 'P' && map[i + 1][j] != 'E')
 	{
 		map[i + 1][j] = 'P';
 		return (1);
 	}
-	if (map[i][j - 1] != '1' && map[i][j - 1] != 'P')
+	if (map[i][j - 1] != '1' && map[i][j - 1] != 'P'  && map[i][j - 1] != 'E')
 	{
 		map[i][j - 1] = 'P';
 		return (1);
 	}
-	if (map[i][j + 1] != '1' && map[i][j + 1] != 'P')
+	if (map[i][j + 1] != '1' && map[i][j + 1] != 'P' && map[i][j + 1] != 'E')
 	{
 		map[i][j + 1] = 'P';
 		return (1);
@@ -103,7 +103,10 @@ static int	ft_check_vmap(char **map)
 			{
 				i = 0;
 				while (map[i] != NULL)
-					free(map[i++]);
+				{
+					free(map[i]);
+					i++;
+				}
 				return (0);
 			}
 		}
@@ -111,7 +114,10 @@ static int	ft_check_vmap(char **map)
 	}
 	i = 0;
 	while (map[i] != NULL)
-		free(map[i++]);
+	{
+		free(map[i]);
+		i++;
+	}
 	free(map);
 	return (1);
 }
@@ -125,7 +131,10 @@ void	verif_map(t_vars *m)
 	if (m->maptest == NULL)
 	{
 		while (m->map[i] != NULL)
-			free(m->map[i++]);
+		{
+			free(m->map[i]);
+			i++;
+		}
 		free(m->map[i]);
 		free(m->s);
 		free(m);
@@ -135,7 +144,10 @@ void	verif_map(t_vars *m)
 	if (ft_check_vmap(m->maptest) == 0)
 	{
 		while (m->map[i] != NULL)
-			free(m->map[i++]);
+		{
+			free(m->map[i]);
+			i++;
+		}
 		free(m->map[i]);
 		free(m->s);
 		free(m);
