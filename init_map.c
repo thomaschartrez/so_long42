@@ -6,7 +6,7 @@
 /*   By: tchartre <tchartre@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/12/14 10:56:47 by tchartre          #+#    #+#             */
-/*   Updated: 2024/04/05 10:47:49 by tchartre         ###   ########.fr       */
+/*   Updated: 2024/04/05 11:48:08 by tchartre         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -68,6 +68,33 @@ static void	exit_new_map(t_vars *m, char *map)
 	exit(0);
 }
 
+static void	ft_check_fd_ber(char *argv, t_vars *m, int fd)
+{
+	int	i;
+	int	j;
+
+	j = 0;
+	i = ft_strlen(argv);
+	if (i < 4)
+		j = 1;
+	if (argv[i - 1] != 'r')
+		j = 1;
+	if (argv[i - 2] != 'e')
+		j = 1;
+	if (argv[i - 3] != 'b')
+		j = 1;
+	if (argv[i - 4] != '.')
+		j = 1;
+	if (j == 1)
+	{
+		ft_printf("Error\nthe file extension is invalid\n");
+		free(m->s);
+		free(m);
+		close(fd);
+		exit(0);
+	}
+}
+
 char	**new_map(char **argv, t_vars *m)
 {
 	int		fd;
@@ -77,11 +104,12 @@ char	**new_map(char **argv, t_vars *m)
 	fd = open(argv[1], O_RDONLY);
 	if (fd == -1)
 	{
-		ft_printf("Error\nopen carsh or path doesn 't exist\n");
+		ft_printf("Error\nopen crash or path doesn 't exist\n");
 		free(m->s);
 		free(m);
 		exit(0);
 	}
+	ft_check_fd_ber(argv[1], m, fd);
 	map = new_map2(fd, m);
 	fd = checkmap(map);
 	if (fd == 0)
