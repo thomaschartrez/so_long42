@@ -6,16 +6,16 @@
 /*   By: tchartre <tchartre@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/12/10 14:42:25 by tchartre          #+#    #+#             */
-/*   Updated: 2024/04/03 10:16:22 by tchartre         ###   ########.fr       */
+/*   Updated: 2024/04/08 10:58:32 by tchartre         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef SOLONG_H
 # define SOLONG_H
 
-# include "MLX42.h"
-# include "printf/ft_printf.h"
+# include "MLX42/include/MLX42/MLX42.h"
 # include "printf/get_next_line.h"
+# include "printf/ft_printf.h"
 # include "printf/libft/libft.h"
 
 typedef struct s_vars{
@@ -54,4 +54,5 @@ int		ft_verif_finish_map(t_vars *m, int y, int x);
 void	verif_map(t_vars *m);
 void	window_map(char **map, t_vars *m);
 int		checkmap(char *map);
+char	**ft_cpy_map(t_vars *m);
 #endif

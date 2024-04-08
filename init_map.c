@@ -6,7 +6,7 @@
 /*   By: tchartre <tchartre@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/12/14 10:56:47 by tchartre          #+#    #+#             */
-/*   Updated: 2024/04/05 12:47:22 by tchartre         ###   ########.fr       */
+/*   Updated: 2024/04/07 10:23:25 by tchartre         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -57,15 +57,6 @@ static char	*new_map2(int fd, t_vars *m)
 	return (map);
 }
 
-static void	exit_new_map(t_vars *m, char *map)
-{
-	free(map);
-	free(m->s);
-	free(m);
-	ft_printf("Error\nInvalid map!");
-	exit(0);
-}
-
 static void	ft_check_fd_ber(char *argv, t_vars *m, int fd)
 {
 	int	i;
@@ -92,6 +83,32 @@ static void	ft_check_fd_ber(char *argv, t_vars *m, int fd)
 	}
 }
 
+static char	**new_map3(t_vars *m, char *map, int fd)
+{
+	char	**addmap;
+
+	fd = checkmap(map);
+	if (fd == 0)
+	{
+		free(map);
+		free(m->s);
+		free(m);
+		ft_printf("Error\nInvalid map!");
+		exit(0);
+	}
+	if (map == NULL)
+		return (NULL);
+	addmap = ft_split(map, '\n');
+	free(map);
+	if (addmap == NULL)
+	{
+		free(m->s);
+		free(m);
+		exit(0);
+	}
+	return (addmap);
+}
+
 char	**new_map(char **argv, t_vars *m)
 {
 	int		fd;
@@ -108,18 +125,6 @@ char	**new_map(char **argv, t_vars *m)
 	}
 	ft_check_fd_ber(argv[1], m, fd);
 	map = new_map2(fd, m);
-	fd = checkmap(map);
-	if (fd == 0)
-		exit_new_map(m, map);
-	if (map == NULL)
-		return (NULL);
-	addmap = ft_split(map, '\n');
-	free(map);
-	if (addmap == NULL)
-	{
-		free(m->s);
-		free(m);
-		exit(0);
-	}
+	addmap = new_map3(m, map, fd);
 	return (addmap);
 }

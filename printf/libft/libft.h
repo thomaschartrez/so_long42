@@ -6,7 +6,7 @@
 /*   By: tchartre <tchartre@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/10/21 18:36:14 by tchartre          #+#    #+#             */
-/*   Updated: 2024/04/03 10:10:27 by tchartre         ###   ########.fr       */
+/*   Updated: 2024/04/08 10:07:54 by tchartre         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,7 +14,7 @@
 # define LIBFT_H
 
 # include <stddef.h>
-# include "../../MLX42.h"
+# include "../../MLX42/include/MLX42/MLX42.h"
 
 typedef struct s_list
 {

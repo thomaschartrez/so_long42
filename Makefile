@@ -13,9 +13,10 @@ SRC =  main.c\
 		check_map.c\
 		image_hero.c\
 		solong_utils.c\
-		checkmap.c
+		checkmap.c\
+		cpy_map.c
 
-BII = printf/libftprintf.a libmlx42.a
+BII = printf/libftprintf.a MLX42/build/libmlx42.a
 
 FB = -Iinclude -lglfw
 
