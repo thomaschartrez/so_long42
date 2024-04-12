@@ -6,88 +6,111 @@
 /*   By: tchartre <tchartre@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/01/30 10:20:58 by tchartre          #+#    #+#             */
-/*   Updated: 2024/02/06 13:32:16 by tchartre         ###   ########.fr       */
+/*   Updated: 2024/04/11 14:01:37 by tchartre         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "solong.h"
 
-static int	checkmd_part2(char *map, int i)
-{
-	if (map[i - 1] == '\n')
-	{
-		if (map[i] != '1')
-		{
-			return (0);
-			ft_printf("la map n est pas entouree de murs\n");
-		}
-	}
-	if (map[i + 1] == '\n' || map[i + 1] == '\0')
-	{
-		if (map[i] != '1')
-		{	
-			return (0);
-			ft_printf("la map n est pas entouree de murs\n");
-		}
-	}
-	if (map[i] != '1' && map[i] != 'P' && map[i] != 'C' && map[i] != 'E'
-		&& map[i] != '0' && map[i] != '\n')
-	{
-		ft_printf("carractere non valide : %c\n", map[i]);
-		return (0);
-	}
-	return (1);
-}
-
-static int	checkmd(char *map, int i)
-{
-	int	e;
-	int	c;
-	int	p;
-
-	e = 0;
-	c = 0;
-	p = 0;
-	while (map[i] != '\0')
-	{
-		if (map[i] == 'P')
-			p = 1;
-		if (map[i] == 'C')
-			c = 1;
-		if (map[i] == 'E')
-			e = 1;
-		if (checkmd_part2(map, i++) == 0)
-			return (0);
-	}
-	if (e != 1 || c == 0 || p != 1)
-	{
-		ft_printf("il manque le personnage ,un colllectible ou la sortie\n");
-		return (0);
-	}
-	return (i);
-}
-
-int	checkmap(char *map)
+static int	check_collectible(char **map)
 {
 	int	i;
+	int	j;
+	int	c;
 
-	i = 0;
-	while (map[i] != '\n' && map[i] != '\0')
+	i = 1;
+	c = 0;
+	while (map[i] != NULL)
 	{
-		if (map[i] != '1')
-			return (0);
+		j = 0;
+		while (map[i][j])
+		{
+			if (map[i][j] == 'C')
+				c++;
+			j++;
+		}
 		i++;
 	}
-	if (map[i] == '\0')
-		return (0);
-	i = checkmd(map, i) - 1;
-	if (i == 0)
-		return (0);
-	while (map[i] != '\n')
+	if (c < 1)
+		return (ft_printf("Error\nil n' y a pas de collectible\n"));
+	return (0);
+}
+
+static int	check_exit_hero_collectible(char **map)
+{
+	int	i;
+	int	j;
+	int	p;
+	int	e;
+
+	i = 1;
+	p = 0;
+	e = 0;
+	while (map[i] != NULL)
 	{
-		if (map[i] != '1')
-			return (0);
-		i--;
+		j = 0;
+		while (map[i][j])
+		{
+			if (map[i][j] == 'E')
+				e++;
+			if (map[i][j] == 'P')
+				p++;
+			j++;
+		}
+		i++;
 	}
-	return (1);
+	if (e != 1 || p != 1)
+		return (ft_printf("Error\nnombre de sortie ou personnage incorrect\n"));
+	return (check_collectible(map));
+}
+
+static int	check_wall_and_char(char *map)
+{
+	int	j;
+
+	j = 0;
+	while (map[j] != '\0')
+	{
+		if (map[j] != '0' && map[j] != '1' && map[j] != 'P' && map[j] != 'E'
+			&& map[j] != 'C')
+			return (ft_printf("Error\ncarractere non valide detecter\n"));
+		j++;
+	}
+	j = 0;
+	if (map[j] != '1')
+		return (ft_printf("Error\nla map n est pas entoure de mur\n"));
+	while (map[j] != '\0')
+		j++;
+	if (map[j - 1] != '1')
+		return (ft_printf("Error\nla map n est pas entoure de mur\n"));
+	return (0);
+}
+
+int	checkmap(char **map)
+{
+	int	i;
+	int	j;
+
+	i = 0;
+	j = 0;
+	while (map[i][j] != '\0')
+	{
+		if (map[i][j] != '1')
+			return (ft_printf("Error\nla map n est pas entoure de mur\n"));
+		j++;
+	}
+	while (map[i + 1] != NULL)
+	{
+		if (check_wall_and_char(map[i]) != 0)
+			return (1);
+		i++;
+	}
+	j = 0;
+	while (map[i][j] != '\0')
+	{
+		if (map[i][j] != '1')
+			return (ft_printf("Error\nla map n est pas entoure de mur\n"));
+		j++;
+	}
+	return (check_exit_hero_collectible(map));
 }

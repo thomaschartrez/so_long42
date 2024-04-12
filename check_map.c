@@ -6,13 +6,13 @@
 /*   By: tchartre <tchartre@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/01/26 08:19:32 by tchartre          #+#    #+#             */
-/*   Updated: 2024/04/08 10:58:12 by tchartre         ###   ########.fr       */
+/*   Updated: 2024/04/11 14:02:02 by tchartre         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "solong.h"
 
-static int	vmap2(char **map, int i, int j)
+int	vmap2(char **map, int i, int j)
 {
 	if (map[i - 1][j] != '1' && map[i - 1][j] != 'P' && map[i - 1][j] != 'E')
 	{
@@ -76,10 +76,12 @@ static int	check_map2(int i, char **map)
 			i = 0;
 			while (map[i] != NULL)
 				free(map[i++]);
+			free(map);
 			return (0);
 		}
 		j++;
 	}
+	i = 0;
 	return (1);
 }
 
@@ -112,19 +114,19 @@ void	verif_map(t_vars *m)
 		while (m->map[i] != NULL)
 			free(m->map[i++]);
 		free(m->map[i]);
-		free(m->s);
 		free(m);
+		ft_printf("Error\nmalloc crash\n");
 		exit(0);
 	}
-	v_map(m->maptest);
+	while (if_really_finish(m->maptest) == -1)
+		v_map(m->maptest);
 	if (ft_check_vmap(m->maptest) == 0)
 	{
 		while (m->map[i] != NULL)
 			free(m->map[i++]);
 		free(m->map[i]);
-		free(m->s);
 		free(m);
-		ft_printf("sortie ou collectible non accessible");
+		ft_printf("Error\n sortie ou collectible non accessible\n");
 		exit(0);
 	}
 }

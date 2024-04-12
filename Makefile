@@ -4,7 +4,9 @@ CC = gcc
 
 CFLAGS = -Wall -Wextra -Werror
 
-EXEC = so_long
+NAME = so_long
+
+LIBMLX = MLX42
 
 SRC =  main.c\
 		init_map.c\
@@ -14,27 +16,35 @@ SRC =  main.c\
 		image_hero.c\
 		solong_utils.c\
 		checkmap.c\
-		cpy_map.c
+		utils_part2.c
 
-BII = printf/libftprintf.a MLX42/build/libmlx42.a
+HEADERS	:= -I ./include -I $(LIBMLX)/include
 
-FB = -Iinclude -lglfw
+BII = printf/libftprintf.a ./MLX42/build/libmlx42.a
+
+FB = -ldl -lglfw -pthread -lm
 
 OBJS = $(SRC:.c=.o)
 
-all : $(EXEC)
+all : libmlx $(NAME) 
 
-$(EXEC) : $(OBJS)
+libmlx:
+	@cmake $(LIBMLX) -B $(LIBMLX)/build && make -C $(LIBMLX)/build -j4
+
+$(NAME) : $(OBJS)
 	make -C printf
-	$(CC) $(CFLAGS) -o $(EXEC) $(OBJS) $(BII) $(FB)
- 
+	$(CC) $(CFLAGS) -o $(NAME) $(OBJS) $(HEADERS) $(BII) $(FB)
+
 clean:
+	make -C MLX42/build clean
 	make -C printf clean
 	rm -rf $(OBJS)
 
 fclean : clean 
+	rm -rf MLX42/build/libmlx42.a
+	rm -rf $(LIBMLX)/build
 	make -C printf fclean
-	rm -rf $(EXEC)
+	rm -rf $(NAME)
 
 re : fclean
 	make -C printf fclean

@@ -6,7 +6,7 @@
 /*   By: tchartre <tchartre@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/12/14 10:56:47 by tchartre          #+#    #+#             */
-/*   Updated: 2024/04/07 10:23:25 by tchartre         ###   ########.fr       */
+/*   Updated: 2024/04/11 14:03:03 by tchartre         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -48,9 +48,8 @@ static char	*new_map2(int fd, t_vars *m)
 	map = init_map(fd);
 	if (map == NULL)
 	{
-		free(m->s);
 		free(m);
-		ft_printf("Error\nInvalid map!");
+		ft_printf("Error\nInvalid map!\n");
 		exit(0);
 	}
 	close(fd);
@@ -78,7 +77,7 @@ static void	ft_check_fd_ber(char *argv, t_vars *m, int fd)
 	{
 		ft_printf("Error\nthe file extension is invalid\n");
 		close(fd);
-		free(m->s);
+		free(m);
 		exit(0);
 	}
 }
@@ -86,26 +85,27 @@ static void	ft_check_fd_ber(char *argv, t_vars *m, int fd)
 static char	**new_map3(t_vars *m, char *map, int fd)
 {
 	char	**addmap;
+	int		i;
 
-	fd = checkmap(map);
-	if (fd == 0)
-	{
-		free(map);
-		free(m->s);
-		free(m);
-		ft_printf("Error\nInvalid map!");
-		exit(0);
-	}
-	if (map == NULL)
-		return (NULL);
+	i = 0;
 	addmap = ft_split(map, '\n');
 	free(map);
 	if (addmap == NULL)
 	{
-		free(m->s);
+		free(m);
+		ft_printf("Error\n");
+		exit(0);
+	}
+	fd = checkmap(addmap);
+	if (fd != 0)
+	{
+		while (addmap[i] != NULL)
+			free(addmap[i++]);
+		free(addmap);
 		free(m);
 		exit(0);
 	}
+	checksize_map(addmap, m);
 	return (addmap);
 }
 
@@ -119,7 +119,6 @@ char	**new_map(char **argv, t_vars *m)
 	if (fd == -1)
 	{
 		ft_printf("Error\nopen crash or path doesn 't exist\n");
-		free(m->s);
 		free(m);
 		exit(0);
 	}

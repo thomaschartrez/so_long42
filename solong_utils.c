@@ -6,7 +6,7 @@
 /*   By: tchartre <tchartre@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/01/27 10:43:41 by tchartre          #+#    #+#             */
-/*   Updated: 2024/04/05 10:29:49 by tchartre         ###   ########.fr       */
+/*   Updated: 2024/04/11 14:03:18 by tchartre         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,19 +15,19 @@
 static void	window_map2(int i, int j, t_vars *m, char **map)
 {
 	if (map[i][j] == '1')
-		ft_add_wall(m, i * 60, j * 60);
+		ft_add_wall(m, i * m->tailley, j * m->taillex);
 	else
-		ft_add_floor(m, i * 60, j * 60);
+		ft_add_floor(m, i * m->tailley, j * m->taillex);
 	if (map[i][j] == 'E')
-		ft_add_exit(m, i * 60, j * 60);
+		ft_add_exit(m, i * m->tailley, j * m->taillex);
 	if (map[i][j] == 'P')
 	{
-		ft_add_hero_right(m, i * 60, j * 60);
+		ft_add_hero_right(m, i * m->tailley, j * m->taillex);
 		m->posx = j;
 		m->posy = i;
 	}
 	if (map[i][j] == 'C')
-		ft_add_collect(m, i * 60, j * 60);
+		ft_add_collect(m, i * m->tailley, j * m->taillex);
 }
 
 void	window_map(char **map, t_vars *m)
@@ -59,7 +59,6 @@ void	ft_free_and_exit(t_vars *m)
 		i++;
 	}
 	free(m->map);
-	ft_lstclear(&m->s);
 	free(m);
 }
 
@@ -76,7 +75,7 @@ static int	ft_verif_finish_map_part2(t_vars *m)
 		{
 			if (m->map[i][j] == 'C')
 			{
-				ft_printf("tu n a pas recupere tout ");
+				ft_printf("tu n a pas recupere tout\n");
 				ft_printf("les collectibles tu ne pas sortir\n");
 				return (0);
 			}
